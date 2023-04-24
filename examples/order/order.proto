@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package order.v1;
+
+option go_package = "github.com/soyacen/grpc-go-adapter/examples/order/orderpb;orderpb";
+
+message CreateOrderRequest {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message CreateOrderResponse {
+  string order_id = 1;
+}
+
+message WatchOrdersRequest {
+  string sku = 1;
+}
+
+message OrderEvent {
+  string order_id = 1;
+  string status = 2;
+}
+
+message BulkCreateResponse {
+  repeated string order_ids = 1;
+}
+
+message SyncRequest {
+  string order_id = 1;
+  string status = 2;
+}
+
+message SyncResponse {
+  string order_id = 1;
+  string status = 2;
+}
+
+// OrderService covers all four RPC shapes: unary, server-streaming,
+// client-streaming and bidirectional-streaming.
+service OrderService {
+  // CreateOrder creates a single order.
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+  // WatchOrders streams the events of every order for one SKU.
+  rpc WatchOrders(WatchOrdersRequest) returns (stream OrderEvent);
+  // BulkCreate creates several orders from a stream of requests.
+  rpc BulkCreate(stream CreateOrderRequest) returns (BulkCreateResponse);
+  // Sync exchanges order status updates in both directions.
+  rpc Sync(stream SyncRequest) returns (stream SyncResponse);
+}
