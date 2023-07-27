@@ -8,6 +8,9 @@
 *.so
 *.dylib
 
+# Go build output (go build ./... in example server dirs)
+examples/**/server/server
+
 # Test binary, built with `go test -c`
 *.test
 
