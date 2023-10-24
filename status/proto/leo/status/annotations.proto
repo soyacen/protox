@@ -1,0 +1,18 @@
+syntax = "proto3";
+package leo.status;
+option go_package = "github.com/soyacen/grpc-go-adapter/status/proto/leo/status;status";
+
+import "google/protobuf/descriptor.proto";
+import "google/rpc/code.proto";
+
+extend google.protobuf.EnumOptions {
+  google.rpc.Code default_rpc_status = 96961;
+  int32 default_http_status = 934522;
+}
+
+
+extend google.protobuf.EnumValueOptions {
+  google.rpc.Code rpc_status = 2939201;
+  int32 http_status = 80978200;
+  string message =  279882248;
+}
