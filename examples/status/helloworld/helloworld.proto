@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+option go_package = "github.com/soyacen/grpc-go-adapter/examples/status/helloworld;helloworld";
+
+package helloworld;
+
+service Greeter {
+  rpc SayHello(HelloRequest) returns (HelloReply) {}
+}
+
+message HelloRequest { string name = 1; }
+
+message HelloReply { string message = 1; }
