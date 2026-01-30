@@ -95,7 +95,7 @@ const file_leo_status_annotations_proto_rawDesc = "" +
 	"rpc_status\x12!.google.protobuf.EnumValueOptions\x18\xc1\xb2\xb3\x01 \x01(\x0e2\x10.google.rpc.CodeR\trpcStatus:E\n" +
 	"\vhttp_status\x12!.google.protobuf.EnumValueOptions\x18\x98\xc2\xce& \x01(\x05R\n" +
 	"httpStatus:?\n" +
-	"\amessage\x12!.google.protobuf.EnumValueOptions\x18\x88Ժ\x85\x01 \x01(\tR\amessageB<Z:github.com/soyacen/grpc-go-adapter/proto/leo/status;statusb\x06proto3"
+	"\amessage\x12!.google.protobuf.EnumValueOptions\x18\x88Ժ\x85\x01 \x01(\tR\amessageB3Z1github.com/soyacen/protox/proto/leo/status;statusb\x06proto3"
 
 var file_leo_status_annotations_proto_goTypes = []any{
 	(*descriptorpb.EnumOptions)(nil),      // 0: google.protobuf.EnumOptions

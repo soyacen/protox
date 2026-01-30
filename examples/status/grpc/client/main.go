@@ -6,9 +6,9 @@ import (
 	"log"
 	"time"
 
-	helloworldpb "github.com/soyacen/grpc-go-adapter/examples/status/helloworld"
-	statuspb "github.com/soyacen/grpc-go-adapter/examples/status/status"
-	"github.com/soyacen/grpc-go-adapter/status"
+	helloworldpb "github.com/soyacen/protox/examples/status/helloworld"
+	statuspb "github.com/soyacen/protox/examples/status/status"
+	"github.com/soyacen/protox/status"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )

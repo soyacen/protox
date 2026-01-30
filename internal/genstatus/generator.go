@@ -9,12 +9,12 @@ package genstatus
 import (
 	"strconv"
 
-	statuspb "github.com/soyacen/grpc-go-adapter/proto/leo/status"
+	statuspb "github.com/soyacen/protox/proto/leo/status"
 	"google.golang.org/genproto/googleapis/rpc/code"
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/soyacen/grpc-go-adapter/internal/protogenx"
+	"github.com/soyacen/protox/internal/protogenx"
 )
 
 // Generate writes the status helpers of the annotated enums of file.

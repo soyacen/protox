@@ -7,8 +7,8 @@ import (
 	"log"
 	"net/http"
 
-	statuspb "github.com/soyacen/grpc-go-adapter/examples/status/status"
-	"github.com/soyacen/grpc-go-adapter/status"
+	statuspb "github.com/soyacen/protox/examples/status/status"
+	"github.com/soyacen/protox/status"
 )
 
 var (

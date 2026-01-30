@@ -498,7 +498,7 @@ const file_leo_status_status_proto_rawDesc = "" +
 	"\x06Header\x12.\n" +
 	"\x06values\x18\r \x03(\v2\x16.google.rpc.HttpHeaderR\x06values\"5\n" +
 	"\x05Extra\x12,\n" +
-	"\x06values\x18\x01 \x03(\v2\x14.google.protobuf.AnyR\x06valuesB<Z:github.com/soyacen/grpc-go-adapter/proto/leo/status;statusb\x06proto3"
+	"\x06values\x18\x01 \x03(\v2\x14.google.protobuf.AnyR\x06valuesB3Z1github.com/soyacen/protox/proto/leo/status;statusb\x06proto3"
 
 var (
 	file_leo_status_status_proto_rawDescOnce sync.Once

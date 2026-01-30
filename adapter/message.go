@@ -18,7 +18,7 @@ func copyMessage(dst, src any) error {
 	if dstMsg, ok := dst.(proto.Message); ok {
 		srcMsg, ok := src.(proto.Message)
 		if !ok || reflect.TypeOf(dst) != reflect.TypeOf(src) {
-			return status.Errorf(codes.Internal, "grpc-go-adapter: cannot copy %T into %T", src, dst)
+			return status.Errorf(codes.Internal, "protox: cannot copy %T into %T", src, dst)
 		}
 		proto.Reset(dstMsg)
 		proto.Merge(dstMsg, srcMsg)
@@ -26,7 +26,7 @@ func copyMessage(dst, src any) error {
 	}
 	dstVal, srcVal := reflect.ValueOf(dst), reflect.ValueOf(src)
 	if !dstVal.IsValid() || !srcVal.IsValid() || dstVal.Kind() != reflect.Pointer || dstVal.Type() != srcVal.Type() {
-		return status.Errorf(codes.Internal, "grpc-go-adapter: cannot copy %T into %T", src, dst)
+		return status.Errorf(codes.Internal, "protox: cannot copy %T into %T", src, dst)
 	}
 	dstVal.Elem().Set(srcVal.Elem())
 	return nil

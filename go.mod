@@ -1,4 +1,4 @@
-module github.com/soyacen/grpc-go-adapter
+module github.com/soyacen/protox
 
 go 1.25.0
 

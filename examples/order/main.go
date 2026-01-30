@@ -24,7 +24,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/grpc/test/bufconn"
 
-	"github.com/soyacen/grpc-go-adapter/examples/order/orderpb"
+	"github.com/soyacen/protox/examples/order/orderpb"
 )
 
 func main() {

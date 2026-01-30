@@ -1,8 +1,8 @@
-# protoc plugins of grpc-go-adapter
+# protoc plugins of protox
 
 GO            ?= go
 PROTOC        ?= protoc
-MODULE_PATH   := github.com/soyacen/grpc-go-adapter
+MODULE_PATH   := github.com/soyacen/protox
 BIN_DIR       := $(CURDIR)/bin
 EXAMPLE_PROTO := examples/order/order.proto
 EXAMPLE_OUT   := examples/order/orderpb

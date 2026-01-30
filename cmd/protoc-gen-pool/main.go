@@ -21,8 +21,8 @@ import (
 	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/pluginpb"
 
-	"github.com/soyacen/grpc-go-adapter/internal/genpool"
-	"github.com/soyacen/grpc-go-adapter/internal/plugin"
+	"github.com/soyacen/protox/internal/genpool"
+	"github.com/soyacen/protox/internal/plugin"
 )
 
 const version = "0.0.1"

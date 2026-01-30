@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option go_package = "github.com/soyacen/grpc-go-adapter/examples/status/helloworld;helloworld";
+option go_package = "github.com/soyacen/protox/examples/status/helloworld;helloworld";
 
 package helloworld;
 

@@ -1,9 +1,9 @@
-module github.com/soyacen/grpc-go-adapter/examples/status/grpc/server
+module github.com/soyacen/protox/examples/status/grpc/server
 
 go 1.25.0
 
 require (
-	github.com/soyacen/grpc-go-adapter v0.0.0
+	github.com/soyacen/protox v0.0.0
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260414002931-afd174a4e478
 	google.golang.org/grpc v1.82.0
 )
@@ -16,4 +16,4 @@ require (
 	google.golang.org/protobuf v1.36.11 // indirect
 )
 
-replace github.com/soyacen/grpc-go-adapter => ../../../../
+replace github.com/soyacen/protox => ../../../../

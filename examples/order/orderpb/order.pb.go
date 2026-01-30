@@ -390,7 +390,7 @@ const file_examples_order_order_proto_rawDesc = "" +
 	"\vWatchOrders\x12\x1c.order.v1.WatchOrdersRequest\x1a\x14.order.v1.OrderEvent0\x01\x12J\n" +
 	"\n" +
 	"BulkCreate\x12\x1c.order.v1.CreateOrderRequest\x1a\x1c.order.v1.BulkCreateResponse(\x01\x129\n" +
-	"\x04Sync\x12\x15.order.v1.SyncRequest\x1a\x16.order.v1.SyncResponse(\x010\x01BCZAgithub.com/soyacen/grpc-go-adapter/examples/order/orderpb;orderpbb\x06proto3"
+	"\x04Sync\x12\x15.order.v1.SyncRequest\x1a\x16.order.v1.SyncResponse(\x010\x01B:Z8github.com/soyacen/protox/examples/order/orderpb;orderpbb\x06proto3"
 
 var (
 	file_examples_order_order_proto_rawDescOnce sync.Once

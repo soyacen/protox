@@ -3,7 +3,7 @@ package genadapter
 import (
 	"google.golang.org/protobuf/compiler/protogen"
 
-	"github.com/soyacen/grpc-go-adapter/internal/protogenx"
+	"github.com/soyacen/protox/internal/protogenx"
 )
 
 // streamMethod holds the names of a streaming method and the index it has in

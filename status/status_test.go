@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	statuspb "github.com/soyacen/grpc-go-adapter/proto/leo/status"
+	statuspb "github.com/soyacen/protox/proto/leo/status"
 	"google.golang.org/genproto/googleapis/rpc/code"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	httpstatus "google.golang.org/genproto/googleapis/rpc/http"

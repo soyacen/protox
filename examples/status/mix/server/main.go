@@ -10,9 +10,9 @@ import (
 	"net/http"
 	"time"
 
-	helloworldpb "github.com/soyacen/grpc-go-adapter/examples/status/helloworld"
-	statuspb "github.com/soyacen/grpc-go-adapter/examples/status/status"
-	"github.com/soyacen/grpc-go-adapter/status"
+	helloworldpb "github.com/soyacen/protox/examples/status/helloworld"
+	statuspb "github.com/soyacen/protox/examples/status/status"
+	"github.com/soyacen/protox/status"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc"

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package order.v1;
 
-option go_package = "github.com/soyacen/grpc-go-adapter/examples/order/orderpb;orderpb";
+option go_package = "github.com/soyacen/protox/examples/order/orderpb;orderpb";
 
 message CreateOrderRequest {
   string sku = 1;

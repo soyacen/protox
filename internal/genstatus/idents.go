@@ -3,12 +3,12 @@ package genstatus
 import (
 	"google.golang.org/protobuf/compiler/protogen"
 
-	"github.com/soyacen/grpc-go-adapter/internal/protogenx"
+	"github.com/soyacen/protox/internal/protogenx"
 )
 
 // StatusPackage is the import path of the status runtime package that the
 // generated code builds upon.
-var StatusPackage = protogen.GoImportPath("github.com/soyacen/grpc-go-adapter/status")
+var StatusPackage = protogen.GoImportPath("github.com/soyacen/protox/status")
 
 // The identifiers of the status package used by the generated code.
 var (

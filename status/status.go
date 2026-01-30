@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	statuspb "github.com/soyacen/grpc-go-adapter/proto/leo/status"
+	statuspb "github.com/soyacen/protox/proto/leo/status"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	rpchttp "google.golang.org/genproto/googleapis/rpc/http"
 	spb "google.golang.org/genproto/googleapis/rpc/status"

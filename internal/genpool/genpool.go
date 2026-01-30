@@ -8,7 +8,7 @@ package genpool
 import (
 	"google.golang.org/protobuf/compiler/protogen"
 
-	"github.com/soyacen/grpc-go-adapter/internal/protogenx"
+	"github.com/soyacen/protox/internal/protogenx"
 )
 
 // SyncPoolIdent is the Go identifier of sync.Pool.

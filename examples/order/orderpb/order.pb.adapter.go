@@ -8,7 +8,7 @@ package orderpb
 
 import (
 	context "context"
-	adapter "github.com/soyacen/grpc-go-adapter/adapter"
+	adapter "github.com/soyacen/protox/adapter"
 	grpc "google.golang.org/grpc"
 )
 

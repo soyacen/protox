@@ -40,11 +40,11 @@ func Unary[Req, Res any](ctx context.Context, ic grpc.UnaryClientInterceptor, fu
 	invoker := func(ctx context.Context, _ string, req, reply any, _ *grpc.ClientConn, _ ...grpc.CallOption) error {
 		reqTyped, ok := req.(*Req)
 		if !ok {
-			return status.Errorf(codes.Internal, "grpc-go-adapter: unexpected request type %T for %s", req, fullMethod)
+			return status.Errorf(codes.Internal, "protox: unexpected request type %T for %s", req, fullMethod)
 		}
 		replyTyped, ok := reply.(*Res)
 		if !ok {
-			return status.Errorf(codes.Internal, "grpc-go-adapter: unexpected response type %T for %s", reply, fullMethod)
+			return status.Errorf(codes.Internal, "protox: unexpected response type %T for %s", reply, fullMethod)
 		}
 		return invoke(ctx, reqTyped, replyTyped)
 	}

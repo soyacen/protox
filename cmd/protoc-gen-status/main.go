@@ -18,8 +18,8 @@ package main
 import (
 	"google.golang.org/protobuf/types/pluginpb"
 
-	"github.com/soyacen/grpc-go-adapter/internal/genstatus"
-	"github.com/soyacen/grpc-go-adapter/internal/plugin"
+	"github.com/soyacen/protox/internal/genstatus"
+	"github.com/soyacen/protox/internal/plugin"
 )
 
 const version = "0.0.3"

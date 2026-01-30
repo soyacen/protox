@@ -9,7 +9,7 @@ import (
 	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/pluginpb"
 
-	"github.com/soyacen/grpc-go-adapter/internal/plugin"
+	"github.com/soyacen/protox/internal/plugin"
 )
 
 // testFile returns the descriptor of a proto file with two top level messages,

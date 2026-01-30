@@ -129,10 +129,10 @@ func (s *streamState) terminalError() error {
 func contextError(ctx context.Context) error {
 	switch ctx.Err() {
 	case context.DeadlineExceeded:
-		return status.Error(codes.DeadlineExceeded, "grpc-go-adapter: context deadline exceeded")
+		return status.Error(codes.DeadlineExceeded, "protox: context deadline exceeded")
 	case context.Canceled:
-		return status.Error(codes.Canceled, "grpc-go-adapter: context canceled")
+		return status.Error(codes.Canceled, "protox: context canceled")
 	default:
-		return status.Error(codes.Canceled, "grpc-go-adapter: stream is done")
+		return status.Error(codes.Canceled, "protox: stream is done")
 	}
 }

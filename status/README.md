@@ -34,14 +34,14 @@ status 是一个微服务常用的状态码管理工具，参考 google Status �
 
 # Install
 ```
-go get github.com/soyacen/grpc-go-adapter/cmd/protoc-gen-status@latest
+go get github.com/soyacen/protox/cmd/protoc-gen-status@latest
 ```
 
 # 定义错误
 ```protobuf
 syntax = "proto3";
 package leo.example.status.errors;
-option go_package = "github.com/soyacen/grpc-go-adapter/examples/status/api/status/v1;status";
+option go_package = "github.com/soyacen/protox/examples/status/api/status/v1;status";
 
 import "leo/status/annotations.proto";
 
@@ -90,7 +90,7 @@ protoc \
 package status
 
 import (
-	status "github.com/soyacen/grpc-go-adapter/status"
+	status "github.com/soyacen/protox/status"
 	codes "google.golang.org/grpc/codes"
 )
 

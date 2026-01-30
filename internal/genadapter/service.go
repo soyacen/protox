@@ -3,7 +3,7 @@ package genadapter
 import (
 	"google.golang.org/protobuf/compiler/protogen"
 
-	"github.com/soyacen/grpc-go-adapter/internal/protogenx"
+	"github.com/soyacen/protox/internal/protogenx"
 )
 
 // genService writes the options, the adapter type, the constructor and the

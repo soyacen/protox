@@ -14,9 +14,9 @@ import (
 	"google.golang.org/protobuf/types/pluginpb"
 
 	// Registers the descriptor of the example service.
-	_ "github.com/soyacen/grpc-go-adapter/examples/order/orderpb"
+	_ "github.com/soyacen/protox/examples/order/orderpb"
 
-	"github.com/soyacen/grpc-go-adapter/internal/plugin"
+	"github.com/soyacen/protox/internal/plugin"
 )
 
 // TestGenerateMatchesCommittedExample regenerates the committed example from
@@ -24,7 +24,7 @@ import (
 func TestGenerateMatchesCommittedExample(t *testing.T) {
 	const (
 		protoPath    = "examples/order/order.proto"
-		modulePath   = "github.com/soyacen/grpc-go-adapter"
+		modulePath   = "github.com/soyacen/protox"
 		wantFilename = "examples/order/orderpb/order.pb.adapter.go"
 		wantPath     = "../../" + wantFilename
 	)
@@ -187,7 +187,7 @@ func TestHasServicesSkipsFilesWithoutServices(t *testing.T) {
 	descriptor.Service = nil
 	request := &pluginpb.CodeGeneratorRequest{
 		FileToGenerate: []string{descriptor.GetName()},
-		Parameter:      proto.String("module=github.com/soyacen/grpc-go-adapter"),
+		Parameter:      proto.String("module=github.com/soyacen/protox"),
 		ProtoFile:      []*descriptorpb.FileDescriptorProto{descriptor},
 	}
 	gen, err := protogen.Options{}.New(request)

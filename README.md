@@ -1,4 +1,4 @@
-# grpc-go-adapter
+# protox
 
 本仓库提供三个 protoc 插件：
 
@@ -66,7 +66,7 @@ resp, err := client.CreateOrder(ctx, req) // 直接调 localServer.CreateOrder�
 ### 安装
 
 ```bash
-go install github.com/soyacen/grpc-go-adapter/cmd/protoc-gen-adapter@latest
+go install github.com/soyacen/protox/cmd/protoc-gen-adapter@latest
 ```
 
 环境要求：Go 1.25+，以及 `protoc`、`protoc-gen-go`、`protoc-gen-go-grpc`。
@@ -87,7 +87,7 @@ protoc -I . \
 
 | 参数 | 说明 |
 | --- | --- |
-| `adapter_package=<import path>` | 生成代码 import 的运行时包，默认 `github.com/soyacen/grpc-go-adapter/adapter`；fork 本仓库后可用它替换 |
+| `adapter_package=<import path>` | 生成代码 import 的运行时包，默认 `github.com/soyacen/protox/adapter`；fork 本仓库后可用它替换 |
 | `paths=source_relative`、`module=` | 与 `protoc-gen-go` 完全一致（由 protogen 提供） |
 | `--version` | 打印插件版本 |
 
@@ -165,7 +165,7 @@ make example   # 等价于 go run ./examples/order
    Sync               -> local:paid
 
 4. neither side is configured
-   CreateOrder        -> error: rpc error: code = Unavailable desc = grpc-go-adapter: neither server nor client is configured
+   CreateOrder        -> error: rpc error: code = Unavailable desc = protox: neither server nor client is configured
 ```
 
 示例里的「远端」是真实 gRPC server/client，通过 `grpc/test/bufconn` 在内存里连接，因此不需要网络，也不占用端口。
@@ -216,7 +216,7 @@ go build -o protoc-gen-pool ./cmd/protoc-gen-pool
 ### 安装
 
 ```bash
-go install github.com/soyacen/grpc-go-adapter/cmd/protoc-gen-pool@latest
+go install github.com/soyacen/protox/cmd/protoc-gen-pool@latest
 ```
 
 环境要求：Go 1.25+，以及 `protoc`、`protoc-gen-go`。
@@ -310,7 +310,7 @@ func main() {
 安装插件：
 
 ```shell
-go get github.com/soyacen/grpc-go-adapter/cmd/protoc-gen-status@latest
+go get github.com/soyacen/protox/cmd/protoc-gen-status@latest
 ```
 
 库用法与完整示例（gRPC / HTTP / mix）见 [status/README.md](status/README.md) 与 [examples/status](examples/status)。

@@ -11,7 +11,7 @@ import (
 
 // DefaultAdapterPackage is the default import path of the runtime package that
 // generated code depends on.
-const DefaultAdapterPackage protogen.GoImportPath = "github.com/soyacen/grpc-go-adapter/adapter"
+const DefaultAdapterPackage protogen.GoImportPath = "github.com/soyacen/protox/adapter"
 
 // HasServices reports whether the proto file declares a service, and therefore
 // whether it has a client adapter to generate.

@@ -3,7 +3,7 @@
 package status
 
 import (
-	status "github.com/soyacen/grpc-go-adapter/status"
+	status "github.com/soyacen/protox/status"
 	codes "google.golang.org/grpc/codes"
 )
 

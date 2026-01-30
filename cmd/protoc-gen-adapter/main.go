@@ -25,8 +25,8 @@ import (
 	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/pluginpb"
 
-	"github.com/soyacen/grpc-go-adapter/internal/genadapter"
-	"github.com/soyacen/grpc-go-adapter/internal/plugin"
+	"github.com/soyacen/protox/internal/genadapter"
+	"github.com/soyacen/protox/internal/plugin"
 )
 
 const version = "0.1.0"
@@ -38,7 +38,7 @@ func main() {
 		Version: version,
 		Params: func(fs *flag.FlagSet) {
 			fs.StringVar(&adapterPackage, "adapter_package", adapterPackage,
-				"import path of the grpc-go-adapter runtime package used by the generated code")
+				"import path of the protox runtime package used by the generated code")
 		},
 		Features: uint64(pluginpb.CodeGeneratorResponse_FEATURE_PROTO3_OPTIONAL) |
 			uint64(pluginpb.CodeGeneratorResponse_FEATURE_SUPPORTS_EDITIONS),

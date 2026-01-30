@@ -121,7 +121,7 @@ const file_helloworld_proto_rawDesc = "" +
 	"HelloReply\x12\x18\n" +
 	"\amessage\x18\x01 \x01(\tR\amessage2I\n" +
 	"\aGreeter\x12>\n" +
-	"\bSayHello\x12\x18.helloworld.HelloRequest\x1a\x16.helloworld.HelloReply\"\x00BJZHgithub.com/soyacen/grpc-go-adapter/examples/status/helloworld;helloworldb\x06proto3"
+	"\bSayHello\x12\x18.helloworld.HelloRequest\x1a\x16.helloworld.HelloReply\"\x00BAZ?github.com/soyacen/protox/examples/status/helloworld;helloworldb\x06proto3"
 
 var (
 	file_helloworld_proto_rawDescOnce sync.Once

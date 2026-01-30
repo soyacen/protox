@@ -26,7 +26,7 @@ const (
 
 // ErrNoTarget is returned by Routing.Pick when an adapter has neither a local
 // server nor a remote client.
-var ErrNoTarget = status.Error(codes.Unavailable, "grpc-go-adapter: neither server nor client is configured")
+var ErrNoTarget = status.Error(codes.Unavailable, "protox: neither server nor client is configured")
 
 // Routing decides which side serves an RPC.
 type Routing struct {
