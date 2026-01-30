@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"strings"
+	"sync"
 	"testing"
 
 	"google.golang.org/grpc"
@@ -291,6 +292,28 @@ func TestHeaderAndTrailer(t *testing.T) {
 	if got := pair.Client.Trailer().Get("x-t"); len(got) != 1 || got[0] != "3" {
 		t.Fatalf("trailer x-t: got %v", got)
 	}
+}
+
+func TestHeaderAndTrailerAreSafeForConcurrentUse(t *testing.T) {
+	pair := NewStreamPair(t.Context())
+	var wg sync.WaitGroup
+	for i := range 8 {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			if err := pair.Server.SetHeader(metadata.Pairs("x-key", fmt.Sprintf("value-%d", i))); err != nil {
+				t.Errorf("SetHeader: %v", err)
+				return
+			}
+			pair.Server.SetTrailer(metadata.Pairs("x-key", fmt.Sprintf("value-%d", i)))
+			if _, err := pair.Client.Header(); err != nil {
+				t.Errorf("Header: %v", err)
+				return
+			}
+			_ = pair.Client.Trailer()
+		}(i)
+	}
+	wg.Wait()
 }
 
 func TestCopyMessageTypeMismatch(t *testing.T) {

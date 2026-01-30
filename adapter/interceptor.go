@@ -11,13 +11,32 @@ import (
 // Unary calls call, which performs a local (in-process) unary RPC, through the
 // client interceptor ic when ic is non-nil.
 //
+// The caller receives a message of its own, the way a gRPC codec hands it the
+// response of the remote call, so the server stays free to reuse the message
+// it returned.
+//
 // The local path does not own a grpc.ClientConn, so interceptors see a nil
 // *grpc.ClientConn.
 func Unary[Req, Res any](ctx context.Context, ic grpc.UnaryClientInterceptor, fullMethod string, in *Req, opts []grpc.CallOption, call func(ctx context.Context, in *Req) (*Res, error)) (*Res, error) {
-	if ic == nil {
-		return call(ctx, in)
-	}
 	out := new(Res)
+	invoke := func(ctx context.Context, req *Req, reply *Res) error {
+		res, err := call(ctx, req)
+		if err != nil {
+			return err
+		}
+		if res == nil {
+			return nil
+		}
+		return copyMessage(reply, res)
+	}
+
+	if ic == nil {
+		if err := invoke(ctx, in, out); err != nil {
+			return nil, err
+		}
+		return out, nil
+	}
+
 	invoker := func(ctx context.Context, _ string, req, reply any, _ *grpc.ClientConn, _ ...grpc.CallOption) error {
 		reqTyped, ok := req.(*Req)
 		if !ok {
@@ -27,14 +46,7 @@ func Unary[Req, Res any](ctx context.Context, ic grpc.UnaryClientInterceptor, fu
 		if !ok {
 			return status.Errorf(codes.Internal, "grpc-go-adapter: unexpected response type %T for %s", reply, fullMethod)
 		}
-		res, err := call(ctx, reqTyped)
-		if err != nil {
-			return err
-		}
-		if res != nil {
-			*replyTyped = *res
-		}
-		return nil
+		return invoke(ctx, reqTyped, replyTyped)
 	}
 	if err := ic(ctx, fullMethod, in, out, nil, invoker, opts...); err != nil {
 		return nil, err

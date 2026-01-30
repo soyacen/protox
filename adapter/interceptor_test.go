@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"google.golang.org/grpc"
+	"google.golang.org/protobuf/types/known/anypb"
 )
 
 type ctxKey struct{}
@@ -77,6 +78,44 @@ func TestUnaryInterceptorError(t *testing.T) {
 		})
 	if !errors.Is(err, want) {
 		t.Fatalf("Unary: got %v, want %v", err, want)
+	}
+}
+
+// TestUnaryCopiesTheResponse checks that the caller owns the message it
+// receives, so that the server stays free to reuse the one it returned.
+func TestUnaryCopiesTheResponse(t *testing.T) {
+	tests := []struct {
+		name string
+		ic   grpc.UnaryClientInterceptor
+	}{
+		{name: "without interceptor"},
+		{
+			name: "with interceptor",
+			ic: func(ctx context.Context, method string, req, reply any, cc *grpc.ClientConn, invoker grpc.UnaryInvoker, opts ...grpc.CallOption) error {
+				return invoker(ctx, method, req, reply, cc, opts...)
+			},
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			serverResponse := &anypb.Any{TypeUrl: "type", Value: []byte("original")}
+			got, err := Unary(t.Context(), tc.ic, "/pkg.Service/Method", (*anypb.Any)(nil), nil,
+				func(context.Context, *anypb.Any) (*anypb.Any, error) {
+					return serverResponse, nil
+				})
+			if err != nil {
+				t.Fatalf("Unary: %v", err)
+			}
+			if got == serverResponse {
+				t.Fatal("Unary: the caller got the message of the server")
+			}
+			// The server reuses the message it returned; the caller must not
+			// see the change.
+			serverResponse.Value[0] = 'X'
+			if want := "original"; string(got.GetValue()) != want {
+				t.Fatalf("Unary: got %q, want %q", got.GetValue(), want)
+			}
+		})
 	}
 }
 
