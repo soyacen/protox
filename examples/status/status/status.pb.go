@@ -7,7 +7,7 @@
 package status
 
 import (
-	_ "github.com/soyacen/grpc-go-adapter/status/proto/leo/status"
+	_ "github.com/soyacen/grpc-go-adapter/proto/leo/status"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -88,7 +88,7 @@ const file_status_proto_rawDesc = "" +
 	"\x0eJustHttpStatus\x10\x02\x1a\a\xc0\x91\xf4\xb4\x02\x90\x03\x12#\n" +
 	"\vJustMessage\x10\x03\x1a\x12\u00a0ի\b\fjust message\x12'\n" +
 	"\aAllHave\x10\x04\x1a\x1a\x88\x94\x9b\v\x03\xc0\x91\xf4\xb4\x02\x91\x03\u00a0ի\b\ball have\x1a\n" +
-	"\x88\xac/\rЧ\xc8\x03\xf4\x03BIZGgithub.com/soyacen/grpc-go-adapter/examples/status/api/status/v1;statusb\x06proto3"
+	"\x88\xac/\rЧ\xc8\x03\xf4\x03BBZ@github.com/soyacen/grpc-go-adapter/examples/status/status;statusb\x06proto3"
 
 var (
 	file_status_proto_rawDescOnce sync.Once

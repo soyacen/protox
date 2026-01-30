@@ -14,8 +14,8 @@ PROTOC_ARGS := -I . \
 	--adapter_out=. --adapter_opt=module=$(MODULE_PATH)
 
 STATUS_PROTOC_ARGS := -I $(STATUS_PROTO_DIR) \
-	-I status/proto \
-	-I status/third_party \
+	-I proto \
+	-I third_party \
 	--go_out=$(STATUS_PROTO_DIR) --go_opt=paths=source_relative \
 	--status_out=$(STATUS_PROTO_DIR) --status_opt=paths=source_relative
 
@@ -73,7 +73,7 @@ check-generated:
 		--go-grpc_out="$$tmp" --go-grpc_opt=module=$(MODULE_PATH) \
 		--adapter_out="$$tmp" --adapter_opt=module=$(MODULE_PATH) \
 		$(EXAMPLE_PROTO) || exit 1; \
-	PATH="$$tmp/bin:$$PATH" $(PROTOC) -I $(STATUS_PROTO_DIR) -I status/proto -I status/third_party \
+	PATH="$$tmp/bin:$$PATH" $(PROTOC) -I $(STATUS_PROTO_DIR) -I proto -I third_party \
 		--go_out="$$tmp/$(STATUS_PROTO_DIR)" --go_opt=paths=source_relative \
 		--status_out="$$tmp/$(STATUS_PROTO_DIR)" --status_opt=paths=source_relative \
 		$(STATUS_PROTO_DIR)/*.proto || exit 1; \

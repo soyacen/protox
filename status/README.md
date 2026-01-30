@@ -72,8 +72,8 @@ enum Errors {
 ```shell
 protoc \
 --proto_path=. \
---proto_path=../../status/proto/ \
---proto_path=../../status/third_party \
+--proto_path=../../proto/ \
+--proto_path=../../third_party \
 --go_out=. \
 --go_opt=paths=source_relative \
 --status_out=. \
@@ -81,7 +81,7 @@ protoc \
 */*.proto
 ```
 注意事项:
-* [status/proto/leo/status](status/proto/leo/status)需要根据实际目录按需放置
+* [proto/leo/status](../proto/leo/status)需要根据实际目录按需放置
 
 # 生成后的代码
 ```go

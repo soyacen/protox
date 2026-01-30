@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	statuspb "github.com/soyacen/grpc-go-adapter/status/proto/leo/status"
+	statuspb "github.com/soyacen/grpc-go-adapter/proto/leo/status"
 	"google.golang.org/genproto/googleapis/rpc/code"
 	rpcstatus "google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc/codes"

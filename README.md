@@ -203,6 +203,8 @@ go build -o protoc-gen-pool ./cmd/protoc-gen-pool
 ├── internal/genstatus/             # status 代码生成逻辑
 ├── internal/plugin/                # 三个插件共用的命令行骨架
 ├── internal/protogenx/             # 三个插件共用的 protogen 工具
+├── proto/                          # leo/status 自定义注解与 Status 消息定义
+├── third_party/                    # vendored 的 google/rpc 标准 proto
 ├── status/                         # status 运行时库
 └── examples/                       # 示例 proto + 生成代码 + demo + 端到端测试
 ```
