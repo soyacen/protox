@@ -1,24 +1,24 @@
 syntax = "proto3";
-package leo.example.status.errors;
+package protox.example.status.errors;
 option go_package = "github.com/soyacen/protox/examples/status/status;status";
 
-import "leo/status/annotations.proto";
+import "protox/status/annotations.proto";
 
 enum Errors {
-  option (leo.status.default_rpc_status) = INTERNAL;
-  option (leo.status.default_http_status) = 500;
+  option (protox.status.default_rpc_status) = INTERNAL;
+  option (protox.status.default_http_status) = 500;
 
   Default = 0;
 
-  JustRpcStatus = 1 [ (leo.status.rpc_status) = INVALID_ARGUMENT ];
+  JustRpcStatus = 1 [ (protox.status.rpc_status) = INVALID_ARGUMENT ];
 
-  JustHttpStatus = 2 [ (leo.status.http_status) = 400 ];
+  JustHttpStatus = 2 [ (protox.status.http_status) = 400 ];
 
-  JustMessage = 3 [ (leo.status.message) = "just message" ];
+  JustMessage = 3 [ (protox.status.message) = "just message" ];
 
   AllHave = 4 [
-    (leo.status.rpc_status) = INVALID_ARGUMENT,
-    (leo.status.http_status) = 401,
-    (leo.status.message) = "all have"
+    (protox.status.rpc_status) = INVALID_ARGUMENT,
+    (protox.status.http_status) = 401,
+    (protox.status.message) = "all have"
   ];
 }

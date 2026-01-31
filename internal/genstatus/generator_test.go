@@ -10,7 +10,7 @@ import (
 	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/pluginpb"
 
-	statuspb "github.com/soyacen/protox/proto/leo/status"
+	statuspb "github.com/soyacen/protox/proto/protox/status"
 )
 
 // enumOptions returns the options of an enum with the given default status.

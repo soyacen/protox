@@ -9,7 +9,7 @@ package genstatus
 import (
 	"strconv"
 
-	statuspb "github.com/soyacen/protox/proto/leo/status"
+	statuspb "github.com/soyacen/protox/proto/protox/status"
 	"google.golang.org/genproto/googleapis/rpc/code"
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/proto"

@@ -7,7 +7,7 @@
 package status
 
 import (
-	_ "github.com/soyacen/protox/proto/leo/status"
+	_ "github.com/soyacen/protox/proto/protox/status"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -81,7 +81,7 @@ var File_status_proto protoreflect.FileDescriptor
 
 const file_status_proto_rawDesc = "" +
 	"\n" +
-	"\fstatus.proto\x12\x19leo.example.status.errors\x1a\x1cleo/status/annotations.proto*\xa6\x01\n" +
+	"\fstatus.proto\x12\x1cprotox.example.status.errors\x1a\x1fprotox/status/annotations.proto*\xa6\x01\n" +
 	"\x06Errors\x12\v\n" +
 	"\aDefault\x10\x00\x12\x18\n" +
 	"\rJustRpcStatus\x10\x01\x1a\x05\x88\x94\x9b\v\x03\x12\x1b\n" +
@@ -104,7 +104,7 @@ func file_status_proto_rawDescGZIP() []byte {
 
 var file_status_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_status_proto_goTypes = []any{
-	(Errors)(0), // 0: leo.example.status.errors.Errors
+	(Errors)(0), // 0: protox.example.status.errors.Errors
 }
 var file_status_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type

@@ -14,7 +14,7 @@
 
 ## 用途
 
-仓库自身的 proto（`proto/leo/status/*.proto` 以及各业务 proto）会 import `google/rpc/code.proto`、
+仓库自身的 proto（`proto/protox/status/*.proto` 以及各业务 proto）会 import `google/rpc/code.proto`、
 `google/rpc/error_details.proto`、`google/rpc/http.proto`、`google/rpc/status.proto`，
 编译时通过 `-I third_party` 解析这些 import。
 

@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v7.34.1
-// source: leo/status/status.proto
+// source: protox/status/status.proto
 
 package status
 
@@ -38,7 +38,7 @@ type Status struct {
 
 func (x *Status) Reset() {
 	*x = Status{}
-	mi := &file_leo_status_status_proto_msgTypes[0]
+	mi := &file_protox_status_status_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -50,7 +50,7 @@ func (x *Status) String() string {
 func (*Status) ProtoMessage() {}
 
 func (x *Status) ProtoReflect() protoreflect.Message {
-	mi := &file_leo_status_status_proto_msgTypes[0]
+	mi := &file_protox_status_status_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -63,7 +63,7 @@ func (x *Status) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Status.ProtoReflect.Descriptor instead.
 func (*Status) Descriptor() ([]byte, []int) {
-	return file_leo_status_status_proto_rawDescGZIP(), []int{0}
+	return file_protox_status_status_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Status) GetIdentifier() string {
@@ -121,7 +121,7 @@ type Details struct {
 
 func (x *Details) Reset() {
 	*x = Details{}
-	mi := &file_leo_status_status_proto_msgTypes[1]
+	mi := &file_protox_status_status_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -133,7 +133,7 @@ func (x *Details) String() string {
 func (*Details) ProtoMessage() {}
 
 func (x *Details) ProtoReflect() protoreflect.Message {
-	mi := &file_leo_status_status_proto_msgTypes[1]
+	mi := &file_protox_status_status_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -146,7 +146,7 @@ func (x *Details) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Details.ProtoReflect.Descriptor instead.
 func (*Details) Descriptor() ([]byte, []int) {
-	return file_leo_status_status_proto_rawDescGZIP(), []int{1}
+	return file_protox_status_status_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Details) GetErrorInfo() *errdetails.ErrorInfo {
@@ -242,7 +242,7 @@ type Identifier struct {
 
 func (x *Identifier) Reset() {
 	*x = Identifier{}
-	mi := &file_leo_status_status_proto_msgTypes[2]
+	mi := &file_protox_status_status_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -254,7 +254,7 @@ func (x *Identifier) String() string {
 func (*Identifier) ProtoMessage() {}
 
 func (x *Identifier) ProtoReflect() protoreflect.Message {
-	mi := &file_leo_status_status_proto_msgTypes[2]
+	mi := &file_protox_status_status_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -267,7 +267,7 @@ func (x *Identifier) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Identifier.ProtoReflect.Descriptor instead.
 func (*Identifier) Descriptor() ([]byte, []int) {
-	return file_leo_status_status_proto_rawDescGZIP(), []int{2}
+	return file_protox_status_status_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Identifier) GetValue() string {
@@ -286,7 +286,7 @@ type HttpStatus struct {
 
 func (x *HttpStatus) Reset() {
 	*x = HttpStatus{}
-	mi := &file_leo_status_status_proto_msgTypes[3]
+	mi := &file_protox_status_status_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -298,7 +298,7 @@ func (x *HttpStatus) String() string {
 func (*HttpStatus) ProtoMessage() {}
 
 func (x *HttpStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_leo_status_status_proto_msgTypes[3]
+	mi := &file_protox_status_status_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -311,7 +311,7 @@ func (x *HttpStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HttpStatus.ProtoReflect.Descriptor instead.
 func (*HttpStatus) Descriptor() ([]byte, []int) {
-	return file_leo_status_status_proto_rawDescGZIP(), []int{3}
+	return file_protox_status_status_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *HttpStatus) GetValue() int32 {
@@ -330,7 +330,7 @@ type Message struct {
 
 func (x *Message) Reset() {
 	*x = Message{}
-	mi := &file_leo_status_status_proto_msgTypes[4]
+	mi := &file_protox_status_status_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -342,7 +342,7 @@ func (x *Message) String() string {
 func (*Message) ProtoMessage() {}
 
 func (x *Message) ProtoReflect() protoreflect.Message {
-	mi := &file_leo_status_status_proto_msgTypes[4]
+	mi := &file_protox_status_status_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -355,7 +355,7 @@ func (x *Message) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Message.ProtoReflect.Descriptor instead.
 func (*Message) Descriptor() ([]byte, []int) {
-	return file_leo_status_status_proto_rawDescGZIP(), []int{4}
+	return file_protox_status_status_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *Message) GetValue() string {
@@ -374,7 +374,7 @@ type Header struct {
 
 func (x *Header) Reset() {
 	*x = Header{}
-	mi := &file_leo_status_status_proto_msgTypes[5]
+	mi := &file_protox_status_status_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -386,7 +386,7 @@ func (x *Header) String() string {
 func (*Header) ProtoMessage() {}
 
 func (x *Header) ProtoReflect() protoreflect.Message {
-	mi := &file_leo_status_status_proto_msgTypes[5]
+	mi := &file_protox_status_status_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -399,7 +399,7 @@ func (x *Header) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Header.ProtoReflect.Descriptor instead.
 func (*Header) Descriptor() ([]byte, []int) {
-	return file_leo_status_status_proto_rawDescGZIP(), []int{5}
+	return file_protox_status_status_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Header) GetValues() []*http.HttpHeader {
@@ -418,7 +418,7 @@ type Extra struct {
 
 func (x *Extra) Reset() {
 	*x = Extra{}
-	mi := &file_leo_status_status_proto_msgTypes[6]
+	mi := &file_protox_status_status_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -430,7 +430,7 @@ func (x *Extra) String() string {
 func (*Extra) ProtoMessage() {}
 
 func (x *Extra) ProtoReflect() protoreflect.Message {
-	mi := &file_leo_status_status_proto_msgTypes[6]
+	mi := &file_protox_status_status_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -443,7 +443,7 @@ func (x *Extra) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Extra.ProtoReflect.Descriptor instead.
 func (*Extra) Descriptor() ([]byte, []int) {
-	return file_leo_status_status_proto_rawDescGZIP(), []int{6}
+	return file_protox_status_status_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Extra) GetValues() []*anypb.Any {
@@ -453,12 +453,11 @@ func (x *Extra) GetValues() []*anypb.Any {
 	return nil
 }
 
-var File_leo_status_status_proto protoreflect.FileDescriptor
+var File_protox_status_status_proto protoreflect.FileDescriptor
 
-const file_leo_status_status_proto_rawDesc = "" +
+const file_protox_status_status_proto_rawDesc = "" +
 	"\n" +
-	"\x17leo/status/status.proto\x12\n" +
-	"leo.status\x1a\x15google/rpc/code.proto\x1a\x19google/protobuf/any.proto\x1a\x1egoogle/rpc/error_details.proto\x1a\x15google/rpc/http.proto\"\xc3\x01\n" +
+	"\x1aprotox/status/status.proto\x12\rprotox.status\x1a\x15google/rpc/code.proto\x1a\x19google/protobuf/any.proto\x1a\x1egoogle/rpc/error_details.proto\x1a\x15google/rpc/http.proto\"\xc6\x01\n" +
 	"\x06Status\x12\x1e\n" +
 	"\n" +
 	"identifier\x18\x01 \x01(\tR\n" +
@@ -467,8 +466,8 @@ const file_leo_status_status_proto_rawDesc = "" +
 	"rpc_status\x18\x02 \x01(\x0e2\x10.google.rpc.CodeR\trpcStatus\x12\x1f\n" +
 	"\vhttp_status\x18\x03 \x01(\x05R\n" +
 	"httpStatus\x12\x18\n" +
-	"\amessage\x18\x04 \x01(\tR\amessage\x12-\n" +
-	"\adetails\x18\x05 \x01(\v2\x13.leo.status.DetailsR\adetails\"\xbb\x05\n" +
+	"\amessage\x18\x04 \x01(\tR\amessage\x120\n" +
+	"\adetails\x18\x05 \x01(\v2\x16.protox.status.DetailsR\adetails\"\xbe\x05\n" +
 	"\aDetails\x124\n" +
 	"\n" +
 	"error_info\x18\x02 \x01(\v2\x15.google.rpc.ErrorInfoR\terrorInfo\x124\n" +
@@ -484,8 +483,8 @@ const file_leo_status_status_proto_rawDesc = "" +
 	"\rresource_info\x18\t \x01(\v2\x18.google.rpc.ResourceInfoR\fresourceInfo\x12$\n" +
 	"\x04help\x18\n" +
 	" \x01(\v2\x10.google.rpc.HelpR\x04help\x12I\n" +
-	"\x11localized_message\x18\v \x01(\v2\x1c.google.rpc.LocalizedMessageR\x10localizedMessage\x12*\n" +
-	"\x06header\x18\f \x01(\v2\x12.leo.status.HeaderR\x06header\x12*\n" +
+	"\x11localized_message\x18\v \x01(\v2\x1c.google.rpc.LocalizedMessageR\x10localizedMessage\x12-\n" +
+	"\x06header\x18\f \x01(\v2\x15.protox.status.HeaderR\x06header\x12*\n" +
 	"\x05extra\x18\r \x03(\v2\x14.google.protobuf.AnyR\x05extra\"\"\n" +
 	"\n" +
 	"Identifier\x12\x14\n" +
@@ -498,29 +497,29 @@ const file_leo_status_status_proto_rawDesc = "" +
 	"\x06Header\x12.\n" +
 	"\x06values\x18\r \x03(\v2\x16.google.rpc.HttpHeaderR\x06values\"5\n" +
 	"\x05Extra\x12,\n" +
-	"\x06values\x18\x01 \x03(\v2\x14.google.protobuf.AnyR\x06valuesB3Z1github.com/soyacen/protox/proto/leo/status;statusb\x06proto3"
+	"\x06values\x18\x01 \x03(\v2\x14.google.protobuf.AnyR\x06valuesB6Z4github.com/soyacen/protox/proto/protox/status;statusb\x06proto3"
 
 var (
-	file_leo_status_status_proto_rawDescOnce sync.Once
-	file_leo_status_status_proto_rawDescData []byte
+	file_protox_status_status_proto_rawDescOnce sync.Once
+	file_protox_status_status_proto_rawDescData []byte
 )
 
-func file_leo_status_status_proto_rawDescGZIP() []byte {
-	file_leo_status_status_proto_rawDescOnce.Do(func() {
-		file_leo_status_status_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_leo_status_status_proto_rawDesc), len(file_leo_status_status_proto_rawDesc)))
+func file_protox_status_status_proto_rawDescGZIP() []byte {
+	file_protox_status_status_proto_rawDescOnce.Do(func() {
+		file_protox_status_status_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_protox_status_status_proto_rawDesc), len(file_protox_status_status_proto_rawDesc)))
 	})
-	return file_leo_status_status_proto_rawDescData
+	return file_protox_status_status_proto_rawDescData
 }
 
-var file_leo_status_status_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
-var file_leo_status_status_proto_goTypes = []any{
-	(*Status)(nil),                         // 0: leo.status.Status
-	(*Details)(nil),                        // 1: leo.status.Details
-	(*Identifier)(nil),                     // 2: leo.status.Identifier
-	(*HttpStatus)(nil),                     // 3: leo.status.HttpStatus
-	(*Message)(nil),                        // 4: leo.status.Message
-	(*Header)(nil),                         // 5: leo.status.Header
-	(*Extra)(nil),                          // 6: leo.status.Extra
+var file_protox_status_status_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_protox_status_status_proto_goTypes = []any{
+	(*Status)(nil),                         // 0: protox.status.Status
+	(*Details)(nil),                        // 1: protox.status.Details
+	(*Identifier)(nil),                     // 2: protox.status.Identifier
+	(*HttpStatus)(nil),                     // 3: protox.status.HttpStatus
+	(*Message)(nil),                        // 4: protox.status.Message
+	(*Header)(nil),                         // 5: protox.status.Header
+	(*Extra)(nil),                          // 6: protox.status.Extra
 	(code.Code)(0),                         // 7: google.rpc.Code
 	(*errdetails.ErrorInfo)(nil),           // 8: google.rpc.ErrorInfo
 	(*errdetails.RetryInfo)(nil),           // 9: google.rpc.RetryInfo
@@ -535,23 +534,23 @@ var file_leo_status_status_proto_goTypes = []any{
 	(*anypb.Any)(nil),                      // 18: google.protobuf.Any
 	(*http.HttpHeader)(nil),                // 19: google.rpc.HttpHeader
 }
-var file_leo_status_status_proto_depIdxs = []int32{
-	7,  // 0: leo.status.Status.rpc_status:type_name -> google.rpc.Code
-	1,  // 1: leo.status.Status.details:type_name -> leo.status.Details
-	8,  // 2: leo.status.Details.error_info:type_name -> google.rpc.ErrorInfo
-	9,  // 3: leo.status.Details.retry_info:type_name -> google.rpc.RetryInfo
-	10, // 4: leo.status.Details.debug_info:type_name -> google.rpc.DebugInfo
-	11, // 5: leo.status.Details.quota_failure:type_name -> google.rpc.QuotaFailure
-	12, // 6: leo.status.Details.precondition_failure:type_name -> google.rpc.PreconditionFailure
-	13, // 7: leo.status.Details.bad_request:type_name -> google.rpc.BadRequest
-	14, // 8: leo.status.Details.request_info:type_name -> google.rpc.RequestInfo
-	15, // 9: leo.status.Details.resource_info:type_name -> google.rpc.ResourceInfo
-	16, // 10: leo.status.Details.help:type_name -> google.rpc.Help
-	17, // 11: leo.status.Details.localized_message:type_name -> google.rpc.LocalizedMessage
-	5,  // 12: leo.status.Details.header:type_name -> leo.status.Header
-	18, // 13: leo.status.Details.extra:type_name -> google.protobuf.Any
-	19, // 14: leo.status.Header.values:type_name -> google.rpc.HttpHeader
-	18, // 15: leo.status.Extra.values:type_name -> google.protobuf.Any
+var file_protox_status_status_proto_depIdxs = []int32{
+	7,  // 0: protox.status.Status.rpc_status:type_name -> google.rpc.Code
+	1,  // 1: protox.status.Status.details:type_name -> protox.status.Details
+	8,  // 2: protox.status.Details.error_info:type_name -> google.rpc.ErrorInfo
+	9,  // 3: protox.status.Details.retry_info:type_name -> google.rpc.RetryInfo
+	10, // 4: protox.status.Details.debug_info:type_name -> google.rpc.DebugInfo
+	11, // 5: protox.status.Details.quota_failure:type_name -> google.rpc.QuotaFailure
+	12, // 6: protox.status.Details.precondition_failure:type_name -> google.rpc.PreconditionFailure
+	13, // 7: protox.status.Details.bad_request:type_name -> google.rpc.BadRequest
+	14, // 8: protox.status.Details.request_info:type_name -> google.rpc.RequestInfo
+	15, // 9: protox.status.Details.resource_info:type_name -> google.rpc.ResourceInfo
+	16, // 10: protox.status.Details.help:type_name -> google.rpc.Help
+	17, // 11: protox.status.Details.localized_message:type_name -> google.rpc.LocalizedMessage
+	5,  // 12: protox.status.Details.header:type_name -> protox.status.Header
+	18, // 13: protox.status.Details.extra:type_name -> google.protobuf.Any
+	19, // 14: protox.status.Header.values:type_name -> google.rpc.HttpHeader
+	18, // 15: protox.status.Extra.values:type_name -> google.protobuf.Any
 	16, // [16:16] is the sub-list for method output_type
 	16, // [16:16] is the sub-list for method input_type
 	16, // [16:16] is the sub-list for extension type_name
@@ -559,26 +558,26 @@ var file_leo_status_status_proto_depIdxs = []int32{
 	0,  // [0:16] is the sub-list for field type_name
 }
 
-func init() { file_leo_status_status_proto_init() }
-func file_leo_status_status_proto_init() {
-	if File_leo_status_status_proto != nil {
+func init() { file_protox_status_status_proto_init() }
+func file_protox_status_status_proto_init() {
+	if File_protox_status_status_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_leo_status_status_proto_rawDesc), len(file_leo_status_status_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_protox_status_status_proto_rawDesc), len(file_protox_status_status_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_leo_status_status_proto_goTypes,
-		DependencyIndexes: file_leo_status_status_proto_depIdxs,
-		MessageInfos:      file_leo_status_status_proto_msgTypes,
+		GoTypes:           file_protox_status_status_proto_goTypes,
+		DependencyIndexes: file_protox_status_status_proto_depIdxs,
+		MessageInfos:      file_protox_status_status_proto_msgTypes,
 	}.Build()
-	File_leo_status_status_proto = out.File
-	file_leo_status_status_proto_goTypes = nil
-	file_leo_status_status_proto_depIdxs = nil
+	File_protox_status_status_proto = out.File
+	file_protox_status_status_proto_goTypes = nil
+	file_protox_status_status_proto_depIdxs = nil
 }

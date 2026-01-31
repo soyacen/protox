@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v7.34.1
-// source: leo/status/annotations.proto
+// source: protox/status/annotations.proto
 
 package status
 
@@ -22,94 +22,93 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-var file_leo_status_annotations_proto_extTypes = []protoimpl.ExtensionInfo{
+var file_protox_status_annotations_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
 		ExtendedType:  (*descriptorpb.EnumOptions)(nil),
 		ExtensionType: (*code.Code)(nil),
 		Field:         96961,
-		Name:          "leo.status.default_rpc_status",
+		Name:          "protox.status.default_rpc_status",
 		Tag:           "varint,96961,opt,name=default_rpc_status,enum=google.rpc.Code",
-		Filename:      "leo/status/annotations.proto",
+		Filename:      "protox/status/annotations.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.EnumOptions)(nil),
 		ExtensionType: (*int32)(nil),
 		Field:         934522,
-		Name:          "leo.status.default_http_status",
+		Name:          "protox.status.default_http_status",
 		Tag:           "varint,934522,opt,name=default_http_status",
-		Filename:      "leo/status/annotations.proto",
+		Filename:      "protox/status/annotations.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.EnumValueOptions)(nil),
 		ExtensionType: (*code.Code)(nil),
 		Field:         2939201,
-		Name:          "leo.status.rpc_status",
+		Name:          "protox.status.rpc_status",
 		Tag:           "varint,2939201,opt,name=rpc_status,enum=google.rpc.Code",
-		Filename:      "leo/status/annotations.proto",
+		Filename:      "protox/status/annotations.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.EnumValueOptions)(nil),
 		ExtensionType: (*int32)(nil),
 		Field:         80978200,
-		Name:          "leo.status.http_status",
+		Name:          "protox.status.http_status",
 		Tag:           "varint,80978200,opt,name=http_status",
-		Filename:      "leo/status/annotations.proto",
+		Filename:      "protox/status/annotations.proto",
 	},
 	{
 		ExtendedType:  (*descriptorpb.EnumValueOptions)(nil),
 		ExtensionType: (*string)(nil),
 		Field:         279882248,
-		Name:          "leo.status.message",
+		Name:          "protox.status.message",
 		Tag:           "bytes,279882248,opt,name=message",
-		Filename:      "leo/status/annotations.proto",
+		Filename:      "protox/status/annotations.proto",
 	},
 }
 
 // Extension fields to descriptorpb.EnumOptions.
 var (
 	// optional google.rpc.Code default_rpc_status = 96961;
-	E_DefaultRpcStatus = &file_leo_status_annotations_proto_extTypes[0]
+	E_DefaultRpcStatus = &file_protox_status_annotations_proto_extTypes[0]
 	// optional int32 default_http_status = 934522;
-	E_DefaultHttpStatus = &file_leo_status_annotations_proto_extTypes[1]
+	E_DefaultHttpStatus = &file_protox_status_annotations_proto_extTypes[1]
 )
 
 // Extension fields to descriptorpb.EnumValueOptions.
 var (
 	// optional google.rpc.Code rpc_status = 2939201;
-	E_RpcStatus = &file_leo_status_annotations_proto_extTypes[2]
+	E_RpcStatus = &file_protox_status_annotations_proto_extTypes[2]
 	// optional int32 http_status = 80978200;
-	E_HttpStatus = &file_leo_status_annotations_proto_extTypes[3]
+	E_HttpStatus = &file_protox_status_annotations_proto_extTypes[3]
 	// optional string message = 279882248;
-	E_Message = &file_leo_status_annotations_proto_extTypes[4]
+	E_Message = &file_protox_status_annotations_proto_extTypes[4]
 )
 
-var File_leo_status_annotations_proto protoreflect.FileDescriptor
+var File_protox_status_annotations_proto protoreflect.FileDescriptor
 
-const file_leo_status_annotations_proto_rawDesc = "" +
+const file_protox_status_annotations_proto_rawDesc = "" +
 	"\n" +
-	"\x1cleo/status/annotations.proto\x12\n" +
-	"leo.status\x1a google/protobuf/descriptor.proto\x1a\x15google/rpc/code.proto:^\n" +
+	"\x1fprotox/status/annotations.proto\x12\rprotox.status\x1a google/protobuf/descriptor.proto\x1a\x15google/rpc/code.proto:^\n" +
 	"\x12default_rpc_status\x12\x1c.google.protobuf.EnumOptions\x18\xc1\xf5\x05 \x01(\x0e2\x10.google.rpc.CodeR\x10defaultRpcStatus:N\n" +
 	"\x13default_http_status\x12\x1c.google.protobuf.EnumOptions\x18\xfa\x849 \x01(\x05R\x11defaultHttpStatus:U\n" +
 	"\n" +
 	"rpc_status\x12!.google.protobuf.EnumValueOptions\x18\xc1\xb2\xb3\x01 \x01(\x0e2\x10.google.rpc.CodeR\trpcStatus:E\n" +
 	"\vhttp_status\x12!.google.protobuf.EnumValueOptions\x18\x98\xc2\xce& \x01(\x05R\n" +
 	"httpStatus:?\n" +
-	"\amessage\x12!.google.protobuf.EnumValueOptions\x18\x88Ժ\x85\x01 \x01(\tR\amessageB3Z1github.com/soyacen/protox/proto/leo/status;statusb\x06proto3"
+	"\amessage\x12!.google.protobuf.EnumValueOptions\x18\x88Ժ\x85\x01 \x01(\tR\amessageB6Z4github.com/soyacen/protox/proto/protox/status;statusb\x06proto3"
 
-var file_leo_status_annotations_proto_goTypes = []any{
+var file_protox_status_annotations_proto_goTypes = []any{
 	(*descriptorpb.EnumOptions)(nil),      // 0: google.protobuf.EnumOptions
 	(*descriptorpb.EnumValueOptions)(nil), // 1: google.protobuf.EnumValueOptions
 	(code.Code)(0),                        // 2: google.rpc.Code
 }
-var file_leo_status_annotations_proto_depIdxs = []int32{
-	0, // 0: leo.status.default_rpc_status:extendee -> google.protobuf.EnumOptions
-	0, // 1: leo.status.default_http_status:extendee -> google.protobuf.EnumOptions
-	1, // 2: leo.status.rpc_status:extendee -> google.protobuf.EnumValueOptions
-	1, // 3: leo.status.http_status:extendee -> google.protobuf.EnumValueOptions
-	1, // 4: leo.status.message:extendee -> google.protobuf.EnumValueOptions
-	2, // 5: leo.status.default_rpc_status:type_name -> google.rpc.Code
-	2, // 6: leo.status.rpc_status:type_name -> google.rpc.Code
+var file_protox_status_annotations_proto_depIdxs = []int32{
+	0, // 0: protox.status.default_rpc_status:extendee -> google.protobuf.EnumOptions
+	0, // 1: protox.status.default_http_status:extendee -> google.protobuf.EnumOptions
+	1, // 2: protox.status.rpc_status:extendee -> google.protobuf.EnumValueOptions
+	1, // 3: protox.status.http_status:extendee -> google.protobuf.EnumValueOptions
+	1, // 4: protox.status.message:extendee -> google.protobuf.EnumValueOptions
+	2, // 5: protox.status.default_rpc_status:type_name -> google.rpc.Code
+	2, // 6: protox.status.rpc_status:type_name -> google.rpc.Code
 	7, // [7:7] is the sub-list for method output_type
 	7, // [7:7] is the sub-list for method input_type
 	5, // [5:7] is the sub-list for extension type_name
@@ -117,26 +116,26 @@ var file_leo_status_annotations_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_leo_status_annotations_proto_init() }
-func file_leo_status_annotations_proto_init() {
-	if File_leo_status_annotations_proto != nil {
+func init() { file_protox_status_annotations_proto_init() }
+func file_protox_status_annotations_proto_init() {
+	if File_protox_status_annotations_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_leo_status_annotations_proto_rawDesc), len(file_leo_status_annotations_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_protox_status_annotations_proto_rawDesc), len(file_protox_status_annotations_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   0,
 			NumExtensions: 5,
 			NumServices:   0,
 		},
-		GoTypes:           file_leo_status_annotations_proto_goTypes,
-		DependencyIndexes: file_leo_status_annotations_proto_depIdxs,
-		ExtensionInfos:    file_leo_status_annotations_proto_extTypes,
+		GoTypes:           file_protox_status_annotations_proto_goTypes,
+		DependencyIndexes: file_protox_status_annotations_proto_depIdxs,
+		ExtensionInfos:    file_protox_status_annotations_proto_extTypes,
 	}.Build()
-	File_leo_status_annotations_proto = out.File
-	file_leo_status_annotations_proto_goTypes = nil
-	file_leo_status_annotations_proto_depIdxs = nil
+	File_protox_status_annotations_proto = out.File
+	file_protox_status_annotations_proto_goTypes = nil
+	file_protox_status_annotations_proto_depIdxs = nil
 }

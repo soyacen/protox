@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	statuspb "github.com/soyacen/protox/proto/leo/status"
+	statuspb "github.com/soyacen/protox/proto/protox/status"
 	"google.golang.org/genproto/googleapis/rpc/code"
 	rpcstatus "google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc/codes"
@@ -96,7 +96,7 @@ func TestFrom(t *testing.T) {
 	t.Run("HttpResponse", func(t *testing.T) {
 		ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", "application/json")
-			w.Header().Set("X-Leo-Status-Key", "")
+			w.Header().Set("X-Protox-Status-Key", "")
 			w.WriteHeader(http.StatusOK)
 			w.Write([]byte(`{"rpcStatus":"OK"}`))
 		}))

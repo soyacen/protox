@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strings"
 
-	statuspb "github.com/soyacen/protox/proto/leo/status"
+	statuspb "github.com/soyacen/protox/proto/protox/status"
 	"google.golang.org/genproto/googleapis/rpc/code"
 	rpchttp "google.golang.org/genproto/googleapis/rpc/http"
 	rpcstatus "google.golang.org/genproto/googleapis/rpc/status"

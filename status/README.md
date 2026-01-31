@@ -40,27 +40,27 @@ go get github.com/soyacen/protox/cmd/protoc-gen-status@latest
 # 定义错误
 ```protobuf
 syntax = "proto3";
-package leo.example.status.errors;
+package protox.example.status.errors;
 option go_package = "github.com/soyacen/protox/examples/status/api/status/v1;status";
 
-import "leo/status/annotations.proto";
+import "protox/status/annotations.proto";
 
 enum Errors {
-  option (leo.status.default_rpc_status) = INTERNAL;
-  option (leo.status.default_http_status) = 500;
+  option (protox.status.default_rpc_status) = INTERNAL;
+  option (protox.status.default_http_status) = 500;
 
   Default = 0;
 
-  JustRpcStatus = 1 [ (leo.status.rpc_status) = INVALID_ARGUMENT ];
+  JustRpcStatus = 1 [ (protox.status.rpc_status) = INVALID_ARGUMENT ];
 
-  JustHttpStatus = 2 [ (leo.status.http_status) = 400 ];
+  JustHttpStatus = 2 [ (protox.status.http_status) = 400 ];
 
-  JustMessage = 3 [ (leo.status.message) = "just message" ];
+  JustMessage = 3 [ (protox.status.message) = "just message" ];
 
   AllHave = 4 [
-    (leo.status.rpc_status) = INVALID_ARGUMENT,
-    (leo.status.http_status) = 401,
-    (leo.status.message) = "all have"
+    (protox.status.rpc_status) = INVALID_ARGUMENT,
+    (protox.status.http_status) = 401,
+    (protox.status.message) = "all have"
   ];
 }
 ```
@@ -81,7 +81,7 @@ protoc \
 */*.proto
 ```
 注意事项:
-* [proto/leo/status](../proto/leo/status)需要根据实际目录按需放置
+* [proto/protox/status](../proto/protox/status)需要根据实际目录按需放置
 
 # 生成后的代码
 ```go

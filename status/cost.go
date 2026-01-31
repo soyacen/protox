@@ -1,6 +1,6 @@
 package status
 
 const (
-	kKey       = "X-Leo-Status-Key"
+	kKey       = "X-Protox-Status-Key"
 	kSeparator = ", "
 )
