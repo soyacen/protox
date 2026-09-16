@@ -1,89 +1,157 @@
-# CAS - Central Authentication Server
+# grpc-go-adapter
 
-CAS Protocol 3.0 单点登录系统实现，使用 Go + SQLite 构建。
+`protoc-gen-go-grpc-adapter` 是一个 protoc 插件：读取 .proto，为每个 service 生成一个客户端适配器 `XxxClientAdapter`。适配器实现 `protoc-gen-go-grpc` 生成的 `XxxClient` 接口，同时持有本地 `XxxServer`（进程内直调，**完全不经过 gRPC**）与真实的 `XxxClient`（走 gRPC 网络），由构造参数和可选的路由函数决定每个 RPC 走哪边。
 
-## 架构
+```go
+// 生成代码的用法
+client := orderpb.NewOrderServiceClientAdapter(orderpb.OrderServiceClientAdapterOptions{
+    Server:    localServer,  // 进程内实现
+    Client:    remoteClient, // 真实 gRPC 客户端，可为 nil
+    UseServer: true,         // 默认走本地
+    Route: func(ctx context.Context, fullMethod string) (bool, bool) {
+        // 例外：WatchOrders 固定走远端
+        if fullMethod == orderpb.OrderService_WatchOrders_FullMethodName {
+            return false, true
+        }
+        return false, false
+    },
+})
 
-三个服务协同工作：
+resp, err := client.CreateOrder(ctx, req) // 直接调 localServer.CreateOrder，不经过 gRPC
+```
 
-| 服务 | 域名 | 端口 | 角色 |
-|------|------|------|------|
-| CAS Server | cas.qiandu.com | 8443 | 认证服务器 |
-| WWW App | www.qiandu.com | 8081 | CAS 客户端 |
-| Mail App | mail.qiandu.com | 8082 | CAS 客户端 |
+适用场景：
 
-## 快速开始
+- 同一份实现既要通过 gRPC 暴露给外部，又要在进程内被其它模块直接调用（省掉序列化与网络开销）；
+- 迁移/灰度期：部分方法走本地实现，部分走远端；
+- 测试：用真实的 server 实现替换掉网络链路。
+
+## 支持的 RPC 类型
+
+| RPC 类型 | 生成结果 |
+| --- | --- |
+| unary | 本地路径直接调用 `Server.Method(ctx, req)`；远端路径调用 `Client.Method(ctx, req, opts...)` |
+| server-streaming | 生成 `Recv` 包装类型，桥接到 `Server.Method(req, stream)` |
+| client-streaming | 生成 `Send`/`CloseAndRecv`（客户端侧）与 `Recv`/`SendAndClose`（服务端侧）包装类型 |
+| bidirectional | 双向 channel 桥接，收发可并发 |
+
+流式通过内存 channel 桥接，ctx 取消、`io.EOF`、status 错误、header/trailer 都按 gRPC 语义对齐。
+
+## 安装
 
 ```bash
-# 1. 配置 /etc/hosts
-sudo sh -c 'echo "127.0.0.1 cas.qiandu.com www.qiandu.com mail.qiandu.com" >> /etc/hosts'
-
-# 2. 构建并启动
-./scripts/setup.sh
-
-# 3. 在三个终端分别运行
-go run ./cmd/casserver
-go run ./cmd/webapp
-go run ./cmd/mailapp
+go install github.com/soyacen/grpc-go-adapter/cmd/protoc-gen-go-grpc-adapter@latest
 ```
 
-## SSO 测试流程
+环境要求：Go 1.25+，以及 `protoc`、`protoc-gen-go`、`protoc-gen-go-grpc`。
 
-1. 浏览器访问 http://www.qiandu.com:8081/private → 被重定向到 CAS 登录
-2. 输入账号密码（admin/admin123 或 zhangsan/123456）→ 登录成功回到 www
-3. 访问 http://mail.qiandu.com:8082/private → 无感登录（TGC 有效，无需再次输入密码）
-4. 访问 http://cas.qiandu.com:8443/logout → 单点登出，所有应用退出登录
+## 使用
 
-## 核心流程
-
-### SSO 首次登录
-```
-Browser → www.qiandu.com/private (无session)
-        → cas.qiandu.com/login?service=... (无TGC，显示登录表单)
-        → POST /login (验证凭据，创建TGT+TGC+ST)
-        → www.qiandu.com/cas/callback?ticket=ST-xxx
-        → 后端向 cas.qiandu.com/serviceValidate 验证ST
-        → 创建本地session → 显示受保护页面
+```bash
+protoc -I . \
+  --go_out=.              --go_opt=module=example.com/project \
+  --go-grpc_out=.         --go-grpc_opt=module=example.com/project \
+  --go-grpc-adapter_out=. --go-grpc-adapter_opt=module=example.com/project \
+  api/order.proto
 ```
 
-### SSO 二次登录（已有TGC）
-```
-Browser → mail.qiandu.com/private (无session)
-        → cas.qiandu.com/login?service=... (TGC有效，跳过登录)
-        → mail.qiandu.com/cas/callback?ticket=ST-yyy
-        → 验证ST → 创建本地session → 无感登录
+输出 `api/order_grpc_adapter.pb.go`，与 `order_grpc.pb.go` 同目录、同 package，因此不需要额外的 import。
+
+插件参数：
+
+| 参数 | 说明 |
+| --- | --- |
+| `adapter_package=<import path>` | 生成代码 import 的运行时包，默认 `github.com/soyacen/grpc-go-adapter/adapter`；fork 本仓库后可用它替换 |
+| `paths=source_relative`、`module=` | 与 `protoc-gen-go` 完全一致（由 protogen 提供） |
+| `--version` | 打印插件版本 |
+
+生成规则与 `protoc-gen-go-grpc` 保持一致：文件头 + versions 块、`source:` 行、只处理含 service 的 proto、设置 `SupportedFeatures` 与 Editions 上下限。
+
+## 生成的 API
+
+以 `service OrderService` 为例：
+
+```go
+type OrderServiceClientAdapterOptions struct {
+    Server            OrderServiceServer
+    Client            OrderServiceClient
+    UseServer         bool
+    Route             func(ctx context.Context, fullMethod string) (useServer bool, ok bool)
+    UnaryInterceptor  grpc.UnaryClientInterceptor
+    StreamInterceptor grpc.StreamClientInterceptor
+}
+
+func NewOrderServiceClientAdapter(opts OrderServiceClientAdapterOptions) OrderServiceClient
 ```
 
-### 单点登出（SLO）
-```
-Browser → cas.qiandu.com/logout
-        → CAS查找TGT下所有ST → 对每个服务发送SAML LogoutRequest
-        → 各服务销毁本地session
-        → 清除TGC Cookie
+适配器方法的签名与 `OrderServiceClient` 完全一致，可以直接放进任何期望 `OrderServiceClient` 的代码里。类型引用使用 pb 包里的兼容别名（如 `OrderService_WatchOrdersClient`、`OrderService_WatchOrdersServer`），因此同时兼容新版 generic 流式接口与旧版非 generic 的 `protoc-gen-go-grpc` 产物。
+
+## 路由规则
+
+每次调用按以下顺序决定目标，完整方法名形如 `/order.v1.OrderService/CreateOrder`：
+
+1. `Route(ctx, fullMethod)` 返回 `ok == true` 时，采用它给出的结果；
+2. 否则用服务级默认值 `UseServer`；
+3. 若选中的一侧为 `nil`，自动回退到另一侧；
+4. 两侧都是 `nil` 时返回 `codes.Unavailable`（`adapter.ErrNoTarget`）。
+
+## 本地路径的语义与限制
+
+- **不经过 gRPC 传输层**：本地调用不会产生 peer/stats/tracing/压缩等传输层数据。
+- **CallOption 被忽略**：本地路径直接调方法，`opts ...grpc.CallOption` 只透传给远端路径。
+- **流式缓冲**：每个方向各缓冲 64 条消息，缓冲满则发送方阻塞（等价于 gRPC 流控窗口耗尽）；因此「先发完所有请求再读响应」这类写法在本地路径同样成立。
+- **消息复制**：本地路径会把消息复制进调用方提供的对象（对齐 gRPC 的编解码语义），所以调用方可以复用请求对象。
+- **取消**：取消 ctx 会让阻塞中的收发立即返回 `Canceled`/`DeadlineExceeded`；如果服务端方法还没返回，它的 ctx 也会被取消。
+- **header/trailer**：`SetHeader`/`SendHeader`/`SetTrailer` 会被记录并以 best-effort 暴露，`Header()` 不会阻塞等待（与真实 gRPC 不同）。
+- **拦截器**：`UnaryInterceptor`/`StreamInterceptor` 只作用于本地路径；因为本地路径没有 `grpc.ClientConn`，拦截器收到的 `cc` 为 `nil`。走远端时由真实 `ClientConn` 上的拦截器生效。
+
+## 示例
+
+`examples/order` 既是可运行 demo，也是端到端测试的载体：
+
+```bash
+make example   # 等价于 go run ./examples/order
 ```
 
-## 项目结构
+它用两个名字不同的内存实现（`local`、`remote`）演示四种 RPC 与四种路由形态，order id 的前缀说明到底是谁处理了请求：
 
 ```
-├── cmd/
-│   ├── casserver/     # CAS 认证服务器入口
-│   ├── webapp/        # www.qiandu.com 入口
-│   └── mailapp/       # mail.qiandu.com 入口
-├── internal/
-│   ├── server/        # CAS 服务器核心 (login, logout, validate, slo)
-│   ├── client/        # CAS 客户端中间件 (auth, callback, slo)
-│   ├── store/         # SQLite 持久层 (users, tickets, services)
-│   ├── ticket/        # 票据ID生成 (TGT, ST, PGT, PT)
-│   ├── session/       # 客户端内存session存储
-│   └── xmlutil/       # CAS 协议 XML 响应
-├── templates/         # HTML 页面模板
-└── scripts/           # 环境配置脚本
+1. local only: Server is set, Client is nil, UseServer is true
+   CreateOrder        -> local-1
+   WatchOrders        -> [local-2/event-0 local-3/event-1 local-4/event-2]
+   BulkCreate         -> [local-5 local-6 local-7]
+   Sync               -> local:created
+2. remote only: Client is set, Server is nil, UseServer is true
+   CreateOrder        -> remote-1
+3. mixed: UseServer is true, but Route sends WatchOrders over the network
+   CreateOrder        -> local-8
+   WatchOrders        -> [remote-8/event-0 remote-9/event-1 remote-10/event-2]
+4. neither side is configured
+   CreateOrder        -> error: rpc error: code = Unavailable desc = grpc-go-adapter: neither server nor client is configured
 ```
 
-## CAS 协议票据
+示例里的「远端」是真实 gRPC server/client，通过 `grpc/test/bufconn` 在内存里连接，因此不需要网络，也不占用端口。
 
-| 票据 | 格式 | 有效期 | 用途 |
-|------|------|--------|------|
-| TGT | TGT-{32char} | 2小时 | 服务器端会话，存在 DB |
-| TGC | Cookie: TGT ID | 2小时 | 浏览器持有，仅发往 cas.qiandu.com |
-| ST | ST-{32char} | 10秒 | 一次性使用，绑定 service_url |
+## 开发
+
+```bash
+make build             # go build ./...
+make test              # go test ./...
+make vet               # go vet ./...
+make example           # 运行示例
+make generate          # 用 protoc 重新生成 examples/order/orderpb
+make check-generated   # 生成到临时目录后与仓库内文件 diff（CI 用）
+```
+
+目录结构：
+
+```
+├── adapter/                        # 生成代码依赖的运行时（路由、流式桥接、拦截器）
+├── cmd/protoc-gen-go-grpc-adapter/ # 插件入口
+├── internal/gengrpcadapter/        # 代码生成逻辑
+└── examples/order/                 # 示例 proto + 生成代码 + demo + 端到端测试
+```
+
+## License
+
+MIT
